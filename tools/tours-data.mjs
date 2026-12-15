@@ -50,7 +50,7 @@ const MANGROVES = "Mangroves are forests that grow in salt water, on the strip w
 // ---------- Mangrove Tour Package (private boat) ----------
 const MG = {
   cruise: "Boat cruise", bat: "Bat Cave", fish: "Fish farm visit", eagle: "Eagle watching", andaman: "Andaman Sea view",
-  croc: "Crocodile Cave", beras: "Beras Basah Island", dangli: "Dangli Island (fishing spot)", feed: "Feeding fish"
+  croc: "Crocodile Cave", beras: "Beras Basah Island", dangli: "Dangli Island (fish feeding)", feed: "Feeding fish"
 };
 const MG_PKG = [
   { key: "basic", name: "Package Basic", dur: "2 hours", price: 350, o: "mg2", slug: "mangrove-basic-2h", route: "mgBasic",
@@ -125,7 +125,7 @@ MG_PKG.forEach((p, i) => pages.push({
   overview: [
     "Two hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles overhead, the view out to the Andaman Sea and the Crocodile Cave.",
     "Three hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles, the Andaman Sea and the Crocodile Cave, with more time on the water than the Basic package.",
-    "Four hours by private boat, the longest mangrove trip: the river cruise and main sights and time at Dangli Island, a fishing spot where you can feed the fish."
+    "Four hours by private boat, the longest mangrove trip: the river cruise and main sights and time at Dangli Island, where you can feed the fish."
   ][i] + " The price is for the whole boat, from 1 to 10 people.",
   facts: { Duration: p.dur, "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
   mangroves: true,
@@ -285,8 +285,8 @@ export const STOP_DESC = {
   "Andaman Sea cruise (view of Thailand)": "Out of the river mouth onto the open sea, with a view towards the islands of Thailand.",
   "Crocodile Cave": "A low cave in the limestone near the river mouth. Whether the boat goes through depends on the tide.",
   "Beras Basah Island": "A small island with a white sand beach and clear water. You get off the boat here.",
-  "Dangli Island (fishing spot)": "A small island used as a fishing spot. You get off the boat here.",
-  "Dangli Island": "A small island off the north coast, used as a fishing spot.",
+  "Dangli Island (fish feeding)": "A small island where you get off the boat and can feed the fish.",
+  "Dangli Island": "A small island off the north coast, known for fish feeding.",
   "Feeding fish": "If you want, you can feed the fish from the boat.",
   "Mangrove river cruise": "A ride along the Kilim river between limestone cliffs and mangrove forest.",
   "Monkey feeding": "Macaques live along the riverbanks and often come close to the boats.",
@@ -356,7 +356,7 @@ export const ABOUT = {
 };
 
 export const WHICH = {
-  mangrove: "Short on time? Basic covers the main sights in 2 hours. Want the same sights with more time? Standard, 3 hours. Want the longest trip with fishing at Dangli Island? Take Premium.",
+  mangrove: "Short on time? Basic covers the main sights in 2 hours. Want the same sights with more time? Standard, 3 hours. Want the longest trip with fish feeding at Dangli Island? Take Premium.",
   jetski: "First time on a jet ski or short on time? Package A. Want the mangrove too? Package B. Want the whole day with lunch? Package C.",
   atv: "First ride or with children? Package C, 30 to 40 minutes. Want the waterfall? Package B, our most popular. Want the buffaloes too? Package A."
 };

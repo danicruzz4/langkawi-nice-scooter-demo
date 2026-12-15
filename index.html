@@ -1123,8 +1123,8 @@ var OPT = {
       { photo: "tr-mangrove", alt: MG_ALT, name: "Package Standard", kind: "Mangrove Tour Package", desc: "Three hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles, the Andaman Sea and the Crocodile Cave, with more time on the water than Basic.", url: "mangrove-standard-3h",
         chips: ["3 hours", "Private boat · 1 – 10 people"], stops: ["Bat Cave", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave"],
         groups: [{ rows: [{ o: "mg3", l: "Whole boat", p: 450, u: "boat" }] }] },
-      { photo: "tr-mangrove", alt: MG_ALT, name: "Package Premium", kind: "Mangrove Tour Package", desc: "The longest mangrove trip, four hours: the river cruise, the main sights and Dangli Island, a fishing spot where you can feed the fish.", url: "mangrove-premium-4h", tags: ["Longest"],
-        chips: ["4 hours", "Private boat · 1 – 10 people"], stops: ["Boat cruise", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave", { t: "Dangli Island (fishing spot)", tag: "Stop" }, { t: "Feeding fish", tag: "Optional" }],
+      { photo: "tr-mangrove", alt: MG_ALT, name: "Package Premium", kind: "Mangrove Tour Package", desc: "The longest mangrove trip, four hours: the river cruise, the main sights and Dangli Island, where you can feed the fish.", url: "mangrove-premium-4h", tags: ["Longest"],
+        chips: ["4 hours", "Private boat · 1 – 10 people"], stops: ["Boat cruise", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave", { t: "Dangli Island (fish feeding)", tag: "Stop" }, { t: "Feeding fish", tag: "Optional" }],
         groups: [{ rows: [{ o: "mg4", l: "Whole boat", p: 500, u: "boat" }] }] },
       { photo: "tr-kayak", alt: MG_ALT, name: "Mangrove Sharing Boat", desc: "The budget way to see Kilim: share the boat and pay per person. Pick-up and return to your hotel, a guide and a lunch stop are included.", kind: "Shared boat · per person", url: "mangrove-sharing-boat", wide: true,
         chips: ["Hotel pick-up and return", "Lunch (1.5 hours)", "Tour guide"],
@@ -1562,7 +1562,7 @@ function tourUrl(slug) { return "tours/" + slug + "/"; }
 /* comparison tables: one column per package, a check mark per stop */
 var MX = {
   mangrove: { title: "tr.cmp.mg", unit: "per boat", cols: [["Basic", "2 hours", 350, "mangrove-basic-2h"], ["Standard", "3 hours", 450, "mangrove-standard-3h"], ["Premium", "4 hours", 500, "mangrove-premium-4h"]],
-    rows: [["Boat cruise", 0, 0, 1], ["Bat Cave", 1, 1, 0], ["Fish farm visit", 1, 1, 1], ["Eagle watching", 1, 1, 1], ["Andaman Sea view", 1, 1, 1], ["Crocodile Cave", 1, 1, 1], ["Dangli Island (fishing spot)", 0, 0, "Stop"], ["Feeding fish", 0, 0, "Optional"]] },
+    rows: [["Boat cruise", 0, 0, 1], ["Bat Cave", 1, 1, 0], ["Fish farm visit", 1, 1, 1], ["Eagle watching", 1, 1, 1], ["Andaman Sea view", 1, 1, 1], ["Crocodile Cave", 1, 1, 1], ["Dangli Island (fish feeding)", 0, 0, "Stop"], ["Feeding fish", 0, 0, "Optional"]] },
   jetski: { title: "tr.cmp.jet", unit: "per jet ski", from: true, cols: [["A", "3 hours", 650, "jetski-package-a"], ["B", "4 hours", 750, "jetski-package-b"], ["C", "6 hours", 2200, "jetski-package-c"]],
     rows: [["Lake of Pregnant Maiden", 1, 1, 1], ["Eagle watching / feeding", 1, 1, 1], ["Beras Basah Island", 1, 1, 1], ["Intan Kecil Island (snorkelling)", 1, 0, 1], ["Tubah Island (mangrove)", 0, 1, 1], ["Eagle Square (Kuah)", 0, 1, 1], ["6 private islands", 0, 1, 0], ["Limestone side view", 0, 1, 0], ["Eco visit", 0, 1, 0], ["Dayang Bunting", 0, 0, 1], ["Mangrove tour", 0, 0, 1], ["Seafood restaurant", 0, 0, 1]] },
   atv: { title: "tr.cmp.atv", unit: "per ATV", badge: 1, cols: [["A", "70–90 min", 300, "atv-package-a"], ["B", "50–70 min", 250, "atv-package-b"], ["C", "30–40 min", 200, "atv-package-c"]],
@@ -1985,7 +1985,7 @@ $$("[data-view]").forEach(function (b) { b.addEventListener("click", function ()
     { id: "mgStandard", n: function () { return "Mangrove Standard"; }, c: "#7cf0a8", pts: ["kilim", "bat", "croc", "andaman"],
       info: { t: "Mangrove Tour · Package Standard", s: "3 hours · RM 450 per boat (1 – 10 people)", stops: ["Bat Cave", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave"], url: "mangrove-standard-3h" } },
     { id: "mgPremium", n: function () { return "Mangrove Premium"; }, c: "#b48cff", pts: ["kilim", "croc", "andaman", "dangli"],
-      info: { t: "Mangrove Tour · Package Premium", s: "4 hours · RM 500 per boat (1 – 10 people)", stops: ["Boat cruise", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave", "Dangli Island, fishing spot (stop)", "Feeding fish (optional)"], url: "mangrove-premium-4h" } },
+      info: { t: "Mangrove Tour · Package Premium", s: "4 hours · RM 500 per boat (1 – 10 people)", stops: ["Boat cruise", "Fish farm visit", "Eagle watching", "Andaman Sea", "Crocodile Cave", "Dangli Island, fish feeding (stop)", "Feeding fish (optional)"], url: "mangrove-premium-4h" } },
     { id: "jetA", n: function () { return "Jet ski A"; }, c: "#ff6a3d", pts: ["dayang", "beras"],
       info: { t: "JetSki Tour · Package A", s: "3 hours · from RM 650", stops: ["Lake of Pregnant Maiden", "Eagle watching / feeding", "Beras Basah Island", "Intan Kecil Island (snorkelling)"], url: "jetski-package-a" } },
     { id: "jetB", n: function () { return "Jet ski B · C"; }, c: "#ff3d7f", pts: ["dayang", "beras", "tuba", "kuah"],
