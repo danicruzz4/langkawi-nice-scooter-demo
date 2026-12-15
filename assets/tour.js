@@ -78,7 +78,7 @@
   var ROUTES = {
     island: { c: "#ffb347", pts: ["cenang", "dayang", "singa", "beras", "cenang"] },
     mgBasic: { c: "#3ee0c5", pts: ["kilim", "bat", "croc", "andaman"] },
-    mgStandard: { c: "#7cf0a8", pts: ["kilim", "bat", "croc", "andaman"] }, // POR CONFIRMAR: location of the Beras Basah stop on the mangrove tour (not drawn)
+    mgStandard: { c: "#7cf0a8", pts: ["kilim", "bat", "croc", "andaman"] },
     mgPremium: { c: "#b48cff", pts: ["kilim", "croc", "andaman", "dangli"] },
     jetA: { c: "#ff6a3d", pts: ["dayang", "beras"] },
     jetB: { c: "#ff3d7f", pts: ["dayang", "beras", "tuba", "kuah"] }

@@ -31,9 +31,7 @@ export const OPTIONS = {
   kf: { tour: "Langkawi Mangrove Kayaking", label: "Fun kayaking", price: 200, unit: "pptbc", online: false, page: "mangrove-kayaking" },
   kp: { tour: "Langkawi Mangrove Kayaking", label: "Professional kayaking", price: 250, unit: "pptbc", online: false, page: "mangrove-kayaking" },
   fd: { tour: "Fishing Trip", label: "Day fishing", price: 550, unit: "boat", max: 5, online: true, page: "fishing-trip" },
-  fn: { tour: "Fishing Trip", label: "Night fishing", price: 800, unit: "boat", max: 5, online: true, page: "fishing-trip" },
   ft: { tour: "Fishing Trip", label: "Trolling & fishing", price: 550, unit: "boat", max: 5, online: true, page: "fishing-trip" },
-  fs: { tour: "Fishing Trip", label: "Deep sea fishing", price: 800, unit: "boat", max: 5, online: true, page: "fishing-trip" },
   // POR CONFIRMAR: cruise prices
   cs: { tour: "Cruise", label: "Sunset private cruise", ask: true, online: false, page: "sunset-private-cruise" },
   cd: { tour: "Cruise", label: "Sunset dinner cruise", ask: true, online: false, page: "sunset-dinner-cruise" },
@@ -58,11 +56,11 @@ const MG_PKG = [
   { key: "basic", name: "Package Basic", dur: "2 hours", price: 350, o: "mg2", slug: "mangrove-basic-2h", route: "mgBasic",
     stops: [["bat"], ["fish"], ["eagle"], ["andaman"], ["croc"]] },
   { key: "standard", name: "Package Standard", dur: "3 hours", price: 450, o: "mg3", slug: "mangrove-standard-3h", route: "mgStandard",
-    stops: [["bat"], ["fish"], ["eagle"], ["andaman"], ["croc"], ["beras", "stop"]] },
+    stops: [["bat"], ["fish"], ["eagle"], ["andaman"], ["croc"]] },
   { key: "premium", name: "Package Premium", dur: "4 hours", price: 500, o: "mg4", slug: "mangrove-premium-4h", route: "mgPremium",
-    stops: [["cruise"], ["fish"], ["eagle"], ["andaman"], ["croc"], ["beras", "stop"], ["dangli", "stop"], ["feed", "optional"]] }
+    stops: [["cruise"], ["fish"], ["eagle"], ["andaman"], ["croc"], ["dangli", "stop"], ["feed", "optional"]] }
 ];
-const MG_ROWS = ["cruise", "bat", "fish", "eagle", "andaman", "croc", "beras", "dangli", "feed"];
+const MG_ROWS = ["cruise", "bat", "fish", "eagle", "andaman", "croc", "dangli", "feed"];
 function mgMatrix() {
   return {
     cols: MG_PKG.map(p => ({ name: p.name.replace("Package ", ""), sub: p.dur, price: "RM " + p.price, unit: "per boat", href: "../" + p.slug + "/" })),
@@ -111,7 +109,7 @@ const pages = [];
 pages.push({
   slug: "mangrove-tour", title: "Mangrove Tour Package", badge: "2 – 4 hours", group: "mangrove", photo: "mangrove",
   gallery: ["mangrove", "kayak", "portada", "island"],
-  overview: "A private boat for your group through the Kilim mangroves, from the caves to the open Andaman Sea. Choose 2, 3 or 4 hours: every package keeps the main sights and the longer ones add island stops.",
+  overview: "A private boat for your group through the Kilim mangroves, from the caves to the open Andaman Sea. Choose 2, 3 or 4 hours: every package keeps the main sights and Premium adds Dangli Island.",
   facts: { Duration: "2, 3 or 4 hours", "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
   mangroves: true, matrix: mgMatrix(), matrixTitle: "Compare the packages",
   list: MG_PKG.map(p => ({ name: p.name, sub: p.dur + " · RM " + p.price + " per boat", href: "../" + p.slug + "/" })),
@@ -126,8 +124,8 @@ MG_PKG.forEach((p, i) => pages.push({
   gallery: ["mangrove", "kayak", "portada", "island"],
   overview: [
     "Two hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles overhead, the view out to the Andaman Sea and the Crocodile Cave.",
-    "Three hours by private boat: everything in the Basic package plus a stop on Beras Basah Island, where you get off the boat.",
-    "Four hours by private boat, the longest mangrove trip: the river cruise and main sights, a stop on Beras Basah Island and time at Dangli Island, a fishing spot where you can feed the fish."
+    "Three hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles, the Andaman Sea and the Crocodile Cave, with more time on the water than the Basic package.",
+    "Four hours by private boat, the longest mangrove trip: the river cruise and main sights and time at Dangli Island, a fishing spot where you can feed the fish."
   ][i] + " The price is for the whole boat, from 1 to 10 people.",
   facts: { Duration: p.dur, "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
   mangroves: true,
@@ -247,13 +245,13 @@ pages.push({
 pages.push({
   slug: "fishing-trip", title: "Fishing Trip", badge: "4 hours", group: "fishing", photo: "fishing",
   gallery: ["fishing", "cruiseSun", "island"],
-  overview: "Four hours at sea on your own boat with a boatman, by day or by night, with trolling and deep-sea options. Up to 5 people per boat; you choose the starting point.",
+  overview: "Four hours at sea on your own boat with a boatman: day fishing or trolling. Up to 5 people per boat; you choose the starting point.",
   facts: { Duration: "4 hours", "Tour type": "Private boat", "Group size": "Up to 5 people per boat", Pickup: "Starting point of your choice", "Cancellation policy": CANCEL },
-  itinerary: [{ text: "Departure from the starting point you choose" }, { text: "4 hours fishing: day, night, trolling or deep sea" }],
+  itinerary: [{ text: "Departure from the starting point you choose" }, { text: "4 hours fishing: day fishing or trolling" }],
   incl: ["Boat and boatman", "Fishing line", "Bait"], inclTbc: true,
   start: ["Daily, by arrangement", PICK_WA], bring: BRING,
-  good: ["Day RM 550 · Night RM 800 · Trolling & fishing RM 550 · Deep sea fishing RM 800 (per boat)."],
-  routes: [], routeNote: "Starting point of your choice. The map shows the shop.", opts: ["fd", "fn", "ft", "fs"], def: "fd",
+  good: ["Day fishing RM 550 · Trolling & fishing RM 550 (per boat)."],
+  routes: [], routeNote: "Starting point of your choice. The map shows the shop.", opts: ["fd", "ft"], def: "fd",
   related: ["island-hopping", "sunset-private-cruise", "jetski-package-a"]
 });
 
@@ -319,13 +317,13 @@ export const STOP_DESC = {
   "Lunch at a floating fish farm restaurant": "Lunch on a restaurant built on a floating fish farm.",
   "Swim break": "Time to cool off in the water before heading back.",
   "Departure from the starting point you choose": "Tell the shop where you want to start when you book.",
-  "4 hours fishing: day, night, trolling or deep sea": "The boatman takes you to the fishing spots for the option you choose."
+  "4 hours fishing: day fishing or trolling": "The boatman takes you to the fishing spots for the option you choose."
 };
 
 export const ABOUT = {
   mangrove: [
     "Kilim Geoforest Park is a river and mangrove forest on the north-east of Langkawi, closed in by limestone cliffs that are millions of years old. The best way to see it is from a small boat, slowly, stopping wherever there is something to look at.",
-    "With a private package the boat is only for your group, from 1 to 10 people, and the price is per boat. The longer the package, the more stops: the 3- and 4-hour packages add islands where you get off the boat."
+    "With a private package the boat is only for your group, from 1 to 10 people, and the price is per boat. Basic and Standard visit the same places in 2 or 3 hours; Premium, 4 hours, adds Dangli Island, where you get off the boat."
   ],
   sharing: [
     "The sharing boat is the budget way to see the Kilim mangroves: you pay per person and share the boat with other travellers.",
@@ -348,7 +346,7 @@ export const ABOUT = {
     "A professional guide leads the group, and the trip includes pick-up, safety arrangements, water and lunch on a floating fish farm restaurant, with time for a swim."
   ],
   fishing: [
-    "The fishing trip is a private boat with a boatman for up to 5 people, for 4 hours. Choose day or night fishing, trolling or deep sea fishing.",
+    "The fishing trip is a private boat with a boatman for up to 5 people, for 4 hours. Choose day fishing or trolling.",
     "Line and bait are included, and you decide where the trip starts."
   ],
   cruise: [
@@ -358,7 +356,7 @@ export const ABOUT = {
 };
 
 export const WHICH = {
-  mangrove: "Short on time? Basic covers the main sights in 2 hours. Want a swim stop? Standard adds Beras Basah Island. Want the longest trip with fishing at Dangli Island? Take Premium.",
+  mangrove: "Short on time? Basic covers the main sights in 2 hours. Want the same sights with more time? Standard, 3 hours. Want the longest trip with fishing at Dangli Island? Take Premium.",
   jetski: "First time on a jet ski or short on time? Package A. Want the mangrove too? Package B. Want the whole day with lunch? Package C.",
   atv: "First ride or with children? Package C, 30 to 40 minutes. Want the waterfall? Package B, our most popular. Want the buffaloes too? Package A."
 };
@@ -369,7 +367,7 @@ export const TIPS = {
     "Morning trips are usually cooler and the light on the cliffs is softer for photos.",
     "Keep bags closed near the riverbanks: the macaques are used to boats and grab food.",
     "Bring a dry bag or a zip bag for your phone. The boats are open and spray reaches you on the sea stretch.",
-    "On the island stops you walk on sand and rocks: sandals that can get wet are easier than trainers."
+    "On the Dangli Island stop (Premium) you walk on sand and rocks: sandals that can get wet are easier than trainers."
   ],
   sharing: [
     "Be ready at your hotel lobby a few minutes before the pick-up time the shop sends you.",
@@ -403,7 +401,7 @@ export const TIPS = {
   ],
   fishing: [
     "If you get seasick, take your remedy before the boat leaves, not once you feel unwell.",
-    "Bring a cap, sunscreen and water for day trips, and a light jacket for night fishing.",
+    "Bring a cap, sunscreen and water: there is little shade on the boat.",
     "Bring a cooler bag if you plan to take fish back."
   ],
   cruise: [
@@ -418,7 +416,7 @@ export const FAQ = {
   mangrove: [
     ["How many people fit on the boat?", "From 1 to 10 people. The price is for the whole boat, so it is the same for 2 people or for 10."],
     ["Do we share the boat with other people?", "No. The Basic, Standard and Premium packages are private. If you prefer to pay per person and share, see the Mangrove Sharing Boat."],
-    ["What is the difference between the packages?", "Length and stops. Basic is 2 hours, Standard adds Beras Basah Island in 3 hours, Premium is 4 hours and adds Dangli Island and fish feeding."],
+    ["What is the difference between the packages?", "Length and stops. Basic and Standard visit the same sights in 2 and 3 hours. Premium is 4 hours and adds the river cruise, Dangli Island and fish feeding."],
     ["Are park fees included?", "Park entrance fees are paid on the day. The shop tells you the amount on WhatsApp."],
     ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start. The rest is paid at the shop on the day."],
     ["What happens if the weather is bad?", "If the shop cancels for weather, sea conditions or safety, the deposit is refunded in full."]
