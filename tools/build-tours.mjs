@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PAGES, OPTIONS, UNITS, BRAND, SITE, WA, MANGROVES_TEXT, STOP_DESC, ABOUT, WHICH } from "./tours-data.mjs";
+import { PAGES, OPTIONS, UNITS, BRAND, SITE, WA, MANGROVES_TEXT, STOP_DESC, ABOUT, WHICH, TIPS, FAQ } from "./tours-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "tours");
@@ -79,9 +79,12 @@ function page(p) {
   S.push('<section class="blk" id="start"><h2>Start time &amp; pickup</h2><ul class="dots">' + p.start.map(x => "<li>" + val(x) + "</li>").join("") + "</ul></section>");
   S.push('<section class="blk" id="bring"><h2>What to bring</h2><ul class="chips">' + p.bring.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>");
   S.push('<section class="blk" id="good"><h2>Good to know</h2><ul class="dots">' + p.good.map(x => "<li>" + val(x) + "</li>").join("") + "<li>" + val(p.facts["Cancellation policy"]) + "</li></ul></section>");
+  const gk = p.slug === "mangrove-sharing-boat" ? "sharing" : p.group;
+  if (TIPS[gk]) S.push('<section class="blk" id="tips"><h2>Tips for the day</h2><ul class="dots">' + TIPS[gk].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>");
+  if (FAQ[gk]) S.push('<section class="blk" id="faq"><h2>Questions</h2><div class="faq">' + FAQ[gk].map(q => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></section>");
   S.push('<section class="blk" id="route"><h2>Map</h2><div class="tmap" id="tmap" data-routes="' + esc(p.routes.join(",")) + '"><p class="tmap-load">Loading map…</p></div><p class="tmap-note">' +
     esc(p.routeNote || "Boat routes are drawn as approximate lines between the stops. Coordinates from Google Maps; points marked “approximate” are areas.") + "</p></section>");
-  const tabs = [["overview", "Overview"], ["about", "About"]].concat(p.mangroves ? [["mangroves", "Mangroves"]] : []).concat([["itinerary", p.list ? "Packages" : "Itinerary"], ["included", "Included"], ["start", "Pickup"], ["good", "Good to know"], ["route", "Map"]]);
+  const tabs = [["overview", "Overview"], ["about", "About"]].concat(p.mangroves ? [["mangroves", "Mangroves"]] : []).concat([["itinerary", p.list ? "Packages" : "Itinerary"], ["included", "Included"], ["start", "Pickup"], ["good", "Good to know"], ["faq", "FAQ"], ["route", "Map"]]);
   const data = { slug: p.slug, title: p.title, opts: p.opts.map(k => Object.assign({ k }, OPTIONS[k])), def: p.def, kids: !!p.kids, units: UNITS, wa: WA, brand: BRAND };
   const sel = p.opts.map(k => { const o = OPTIONS[k]; return '<option value="' + k + '"' + (k === p.def ? " selected" : "") + ">" + esc(o.label + (o.ask ? " · ask price" : " · " + rm(o.price))) + "</option>"; }).join("");
   const book = '<aside class="bk" id="book" aria-label="Booking"><div class="bk-in"><p class="bk-from">' + esc(pr.txt.startsWith("from") ? "From" : pr.txt === "Ask for price" ? "" : "Price") + '</p><p class="bk-price" id="bk-price">' + esc(pr.txt.replace(/^from /, "")) + '</p><p class="bk-unit" id="bk-unit">' + esc(pr.unit) + "</p>" +

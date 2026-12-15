@@ -362,3 +362,102 @@ export const WHICH = {
   jetski: "First time on a jet ski or short on time? Package A. Want the mangrove too? Package B. Want the whole day with lunch? Package C.",
   atv: "First ride or with children? Package C, 30 to 40 minutes. Want the waterfall? Package B, our most popular. Want the buffaloes too? Package A."
 };
+
+// Practical tips per group. General advice only: no prices, times or policies.
+export const TIPS = {
+  mangrove: [
+    "Morning trips are usually cooler and the light on the cliffs is softer for photos.",
+    "Keep bags closed near the riverbanks: the macaques are used to boats and grab food.",
+    "Bring a dry bag or a zip bag for your phone. The boats are open and spray reaches you on the sea stretch.",
+    "On the island stops you walk on sand and rocks: sandals that can get wet are easier than trainers."
+  ],
+  sharing: [
+    "Be ready at your hotel lobby a few minutes before the pick-up time the shop sends you.",
+    "Tell the shop when you book if anyone in your group has a food allergy, so lunch can be checked.",
+    "Keep bags closed near the riverbanks: the macaques are used to boats and grab food.",
+    "Bring a dry bag or a zip bag for your phone."
+  ],
+  jetski: [
+    "Wear sunscreen that resists water and a top with sleeves: you spend hours in the sun with no shade.",
+    "Sunglasses with a strap stay on at speed. Loose hats don't.",
+    "Leave valuables at the hotel and carry your phone in a waterproof pouch.",
+    "If you are not sure about driving, a double jet ski lets one person drive while the other rides."
+  ],
+  atv: [
+    "You will get dusty or muddy depending on the weather: wear clothes you don't mind washing.",
+    "Closed shoes protect your feet from stones and from the hot engine.",
+    "Drink the water you are given, especially on the longer packages in the middle of the day.",
+    "Remember the Friday break from 12:00 to 14:00 when you choose your time."
+  ],
+  island: [
+    "Bring swimwear under your clothes: there is time to swim at the lake and on the beach.",
+    "At the lake, keep food and plastic bags out of sight. Macaques live around the path.",
+    "The walk from the jetty to the lake has steps: sandals with a strap are better than flip-flops.",
+    "Morning departures usually have calmer sea; afternoon departures end closer to sunset."
+  ],
+  kayak: [
+    "Wear clothes that can get wet and dry quickly. You will splash yourself paddling.",
+    "A hat and sunscreen help: the channels are shaded but the open stretches are not.",
+    "No experience needed: the guide shows you how to paddle before you start.",
+    "Bring a dry bag or a zip bag for your phone."
+  ],
+  fishing: [
+    "If you get seasick, take your remedy before the boat leaves, not once you feel unwell.",
+    "Bring a cap, sunscreen and water for day trips, and a light jacket for night fishing.",
+    "Bring a cooler bag if you plan to take fish back."
+  ],
+  cruise: [
+    "Tell the shop the size of your group and the date first, so they can check boats and times.",
+    "For sunset trips, ask what time the boat leaves: sunset time in Langkawi changes little through the year.",
+    "Bring a light layer: on the water the evening breeze feels cooler than on land."
+  ]
+};
+
+// FAQ per group. Every answer comes from confirmed data; unknowns point to WhatsApp.
+export const FAQ = {
+  mangrove: [
+    ["How many people fit on the boat?", "From 1 to 10 people. The price is for the whole boat, so it is the same for 2 people or for 10."],
+    ["Do we share the boat with other people?", "No. The Basic, Standard and Premium packages are private. If you prefer to pay per person and share, see the Mangrove Sharing Boat."],
+    ["What is the difference between the packages?", "Length and stops. Basic is 2 hours, Standard adds Beras Basah Island in 3 hours, Premium is 4 hours and adds Dangli Island and fish feeding."],
+    ["Are park fees included?", "Park entrance fees are paid on the day. The shop tells you the amount on WhatsApp."],
+    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start. The rest is paid at the shop on the day."],
+    ["What happens if the weather is bad?", "If the shop cancels for weather, sea conditions or safety, the deposit is refunded in full."]
+  ],
+  sharing: [
+    ["What is included?", "Hotel pick-up and return, the boat trip with a guide and a lunch stop. The price depends on the lunch: without food RM 100, fried rice RM 120 or BBQ seafood RM 150 per person."],
+    ["How long does it last?", "The shop confirms the duration and pick-up time on WhatsApp."],
+    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+  ],
+  jetski: [
+    ["What is a single or double jet ski?", "Single is one person on the jet ski. Double is two people on the same jet ski, and the price is per jet ski."],
+    ["Which packages include the mangrove?", "Packages B and C. Package A is the short trip with snorkelling."],
+    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start. The rest is paid at the shop on the day."],
+    ["What happens if the sea is rough?", "If the shop cancels for weather, sea conditions or safety, the deposit is refunded in full."]
+  ],
+  atv: [
+    ["What are the opening hours?", "Every day from 9:00 to 17:00. On Friday the ATVs stop from 12:00 to 14:00."],
+    ["How many people per ATV?", "The shop confirms it on WhatsApp. The price is per ATV."],
+    ["Do I need experience?", "The ATVs are automatic, so there are no gears to change. You ride at your own risk."],
+    ["Can I book online?", "Not yet. Send your date and package on WhatsApp and the shop confirms it."]
+  ],
+  island: [
+    ["How much does it cost?", "On the shared boat, RM 55 per adult and RM 35 per child. A private charter boat for up to 8 people is RM 350."],
+    ["Is hotel transport included?", "Transport from hotels in Pantai Cenang is free. For other areas, ask on WhatsApp."],
+    ["Is there an entry fee at Dayang Bunting?", "The shop confirms the amount on WhatsApp. It is paid on the day."],
+    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+  ],
+  kayak: [
+    ["Is the price per person?", "The shop is confirming whether the price is per person. Ask on WhatsApp before you book."],
+    ["What is the difference between Fun and Professional?", "Both are guided trips in the mangrove. The shop explains the difference in route and length on WhatsApp."],
+    ["Can I book online?", "Not yet. Book on WhatsApp or at the counter."]
+  ],
+  fishing: [
+    ["How many people fit on the boat?", "Up to 5 people. The price is for the whole boat."],
+    ["What is included?", "The boatman, the boat, line and bait for 4 hours."],
+    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+  ],
+  cruise: [
+    ["How much does a cruise cost?", "The shop gives the price on WhatsApp, depending on the cruise, the date and the size of your group."],
+    ["Can I book online?", "Not yet. Send your date and group size on WhatsApp."]
+  ]
+};
