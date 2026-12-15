@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { PAGES, OPTIONS, UNITS, BRAND, SITE, WA, MANGROVES_TEXT } from "./tours-data.mjs";
+import { PAGES, OPTIONS, UNITS, BRAND, SITE, WA, MANGROVES_TEXT, STOP_DESC, ABOUT, WHICH } from "./tours-data.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "tours");
@@ -63,9 +63,11 @@ function page(p) {
   const facts = Object.entries(p.facts).map(([k, v]) => "<div><dt>" + esc(k) + "</dt><dd>" + val(v) + "</dd></div>").join("");
   const S = [];
   S.push('<section class="blk" id="overview"><h2>Overview</h2><p>' + esc(p.overview) + "</p>" + (p.risk ? '<p class="risk">' + icon("shield") + "<b>Ride at your own risk.</b></p>" : "") + '<dl class="facts">' + facts + "</dl></section>");
+  const ab = ABOUT[p.slug === "mangrove-sharing-boat" ? "sharing" : p.group];
+  if (ab) S.push('<section class="blk" id="about"><h2>About this tour</h2>' + ab.map(x => "<p>" + esc(x) + "</p>").join("") + (WHICH[p.group] && p.matrix ? '<p class="which"><b>Which package?</b> ' + esc(WHICH[p.group]) + "</p>" : "") + "</section>");
   if (p.mangroves) S.push('<section class="blk" id="mangroves"><h2>What are mangroves?</h2><p>' + esc(MANGROVES_TEXT) + "</p></section>");
   let it = "";
-  if (p.itinerary) it += '<ol class="itin">' + p.itinerary.map(s => "<li><span>" + val(s.tbc ? s : s.text) + "</span>" + (s.tag ? '<span class="tag' + (s.tag === "Optional" ? " opt" : "") + '">' + esc(s.tag) + "</span>" : "") + "</li>").join("") + "</ol>";
+  if (p.itinerary) it += '<ol class="itin">' + p.itinerary.map(s => "<li><span>" + (s.tbc ? val(s) : "<b>" + esc(s.text) + "</b>" + (STOP_DESC[s.text] ? "<small>" + esc(STOP_DESC[s.text]) + "</small>" : "")) + "</span>" + (s.tag ? '<span class="tag' + (s.tag === "Optional" ? " opt" : "") + '">' + esc(s.tag) + "</span>" : "") + "</li>").join("") + "</ol>";
   if (p.list) it += '<ul class="plist">' + p.list.map(x => '<li><a href="' + x.href + '"><b>' + esc(x.name) + "</b><small>" + esc(x.sub) + "</small><span>View package ›</span></a></li>").join("") + "</ul>";
   if (p.matrix) it += "<h3>" + esc(p.matrixTitle) + "</h3>" + matrix(p.matrix, p.current);
   if (p.jetLink) it += '<p class="jet"><a href="../jetski-tour/">Prefer a jet ski? See packages B and C ›</a></p>';
@@ -79,7 +81,7 @@ function page(p) {
   S.push('<section class="blk" id="good"><h2>Good to know</h2><ul class="dots">' + p.good.map(x => "<li>" + val(x) + "</li>").join("") + "<li>" + val(p.facts["Cancellation policy"]) + "</li></ul></section>");
   S.push('<section class="blk" id="route"><h2>Map</h2><div class="tmap" id="tmap" data-routes="' + esc(p.routes.join(",")) + '"><p class="tmap-load">Loading map…</p></div><p class="tmap-note">' +
     esc(p.routeNote || "Boat routes are drawn as approximate lines between the stops. Coordinates from Google Maps; points marked “approximate” are areas.") + "</p></section>");
-  const tabs = [["overview", "Overview"]].concat(p.mangroves ? [["mangroves", "Mangroves"]] : []).concat([["itinerary", p.list ? "Packages" : "Itinerary"], ["included", "Included"], ["start", "Pickup"], ["good", "Good to know"], ["route", "Map"]]);
+  const tabs = [["overview", "Overview"], ["about", "About"]].concat(p.mangroves ? [["mangroves", "Mangroves"]] : []).concat([["itinerary", p.list ? "Packages" : "Itinerary"], ["included", "Included"], ["start", "Pickup"], ["good", "Good to know"], ["route", "Map"]]);
   const data = { slug: p.slug, title: p.title, opts: p.opts.map(k => Object.assign({ k }, OPTIONS[k])), def: p.def, kids: !!p.kids, units: UNITS, wa: WA, brand: BRAND };
   const sel = p.opts.map(k => { const o = OPTIONS[k]; return '<option value="' + k + '"' + (k === p.def ? " selected" : "") + ">" + esc(o.label + (o.ask ? " · ask price" : " · " + rm(o.price))) + "</option>"; }).join("");
   const book = '<aside class="bk" id="book" aria-label="Booking"><div class="bk-in"><p class="bk-from">' + esc(pr.txt.startsWith("from") ? "From" : pr.txt === "Ask for price" ? "" : "Price") + '</p><p class="bk-price" id="bk-price">' + esc(pr.txt.replace(/^from /, "")) + '</p><p class="bk-unit" id="bk-unit">' + esc(pr.unit) + "</p>" +

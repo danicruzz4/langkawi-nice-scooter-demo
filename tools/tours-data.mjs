@@ -273,3 +273,92 @@ pages.push({
 
 export const PAGES = pages;
 export const MANGROVES_TEXT = MANGROVES;
+
+// ---------- longer texts (added 15 Dec 2026). Descriptive only: no prices, times or policies here. ----------
+export const STOP_DESC = {
+  "Boat cruise": "A slow ride along the Kilim river, between limestone cliffs and walls of mangrove trees.",
+  "Bat Cave": "A cave inside a limestone hill by the river where bats roost during the day. You walk through it on a short boardwalk.",
+  "Fish farm visit": "A floating fish farm on the river, where fish are raised in net pens and you can see them up close.",
+  "Eagle watching": "Eagles and kites circle above the river. Langkawi is known for its birds of prey.",
+  "Eagle watching / feeding": "Eagles and kites circle and dive close to the water. Langkawi is known for its birds of prey.",
+  "Eagle feeding": "Eagles and kites dive close to the boat. Langkawi is known for its birds of prey.",
+  "Andaman Sea view": "Where the river meets the open sea: the Andaman Sea and, on clear days, the islands to the north.",
+  "Andaman Sea": "Where the river meets the open sea: the Andaman Sea and, on clear days, the islands to the north.",
+  "Andaman Sea cruise (view of Thailand)": "Out of the river mouth onto the open sea, with a view towards the islands of Thailand.",
+  "Crocodile Cave": "A low cave in the limestone near the river mouth. Whether the boat goes through depends on the tide.",
+  "Beras Basah Island": "A small island with a white sand beach and clear water. You get off the boat here.",
+  "Dangli Island (fishing spot)": "A small island used as a fishing spot. You get off the boat here.",
+  "Dangli Island": "A small island off the north coast, used as a fishing spot.",
+  "Feeding fish": "If you want, you can feed the fish from the boat.",
+  "Mangrove river cruise": "A ride along the Kilim river between limestone cliffs and mangrove forest.",
+  "Monkey feeding": "Macaques live along the riverbanks and often come close to the boats.",
+  "Gorilla Mountain": "A limestone hill whose outline looks like a gorilla's face.",
+  "Kilim Geopark icon": "A photo stop at the Kilim Geoforest Park sign and landmark.",
+  "Shoes Island": "A small rocky island known for its shape.",
+  "Lake of Pregnant Maiden": "A freshwater lake on Pulau Dayang Bunting, just behind a thin limestone ridge from the sea. Time to swim.",
+  "Intan Kecil Island (snorkelling)": "A small island with clear water. Snorkelling stop.",
+  "Tubah Island (mangrove)": "Mangrove channels around Pulau Tuba, ridden slowly on the jet ski.",
+  "Eagle Square (Kuah)": "The big eagle statue on the Kuah waterfront, Langkawi's best-known landmark.",
+  "6 private islands": "A run past six small islands of the southern archipelago.",
+  "Limestone side view": "The limestone cliffs of the islands seen from the water.",
+  "Eco visit": "A nature stop along the way.",
+  "Dayang Bunting": "The largest island south of Langkawi, home of the Lake of Pregnant Maiden.",
+  "Mangrove tour": "A ride through the mangrove channels.",
+  "Seafood restaurant": "A stop at a seafood restaurant on the way.",
+  "Buffalo farm (feed the buffaloes)": "A farm with water buffaloes. You stop and feed them.",
+  "Paddy field": "The trail runs along green rice fields, typical of inland Langkawi.",
+  "Water dam": "A stop by a dam and its reservoir.",
+  "Rubber tree farm": "Rows of rubber trees. The bark is cut to collect the white latex.",
+  "Rubber tree plantation": "Rows of rubber trees. The bark is cut to collect the white latex.",
+  "Pine tree plantation": "A shaded stretch of trail under pine trees.",
+  "Hidden waterfall": "A small waterfall in the forest at the far end of the trail.",
+  "Pulau Dayang Bunting (Lake of Pregnant Maiden)": "A short walk from the jetty to a freshwater lake inside the island. Swimming is allowed in the lake.",
+  "Pulau Singa Besar": "A large forested island south of Langkawi, known for eagle sightings.",
+  "Pulau Beras Basah": "A small island with a white sand beach and clear, shallow water. Time to swim and relax.",
+  "Guided paddle through the mangrove channels": "Your guide leads the way through narrow channels where the boats can't go.",
+  "Lunch at a floating fish farm restaurant": "Lunch on a restaurant built on a floating fish farm.",
+  "Swim break": "Time to cool off in the water before heading back.",
+  "Departure from the starting point you choose": "Tell the shop where you want to start when you book.",
+  "4 hours fishing: day, night, trolling or deep sea": "The boatman takes you to the fishing spots for the option you choose."
+};
+
+export const ABOUT = {
+  mangrove: [
+    "Kilim Geoforest Park is a river and mangrove forest on the north-east of Langkawi, closed in by limestone cliffs that are millions of years old. The best way to see it is from a small boat, slowly, stopping wherever there is something to look at.",
+    "With a private package the boat is only for your group, from 1 to 10 people, and the price is per boat. The longer the package, the more stops: the 3- and 4-hour packages add islands where you get off the boat."
+  ],
+  sharing: [
+    "The sharing boat is the budget way to see the Kilim mangroves: you pay per person and share the boat with other travellers.",
+    "Hotel pick-up and return, a guide and a lunch stop are part of the trip. The three prices only change what you eat at lunch: without food, with fried rice or with BBQ seafood."
+  ],
+  jetski: [
+    "The jet ski tours leave the coast behind and ride between the limestone islands south of Langkawi. Each rider drives their own jet ski, single or double.",
+    "Package A is the short version with snorkelling. Packages B and C go further, through the mangrove of Tubah Island to Eagle Square in Kuah. Package C is the full day, with Dayang Bunting and a seafood stop."
+  ],
+  atv: [
+    "The ATV rides go inland, away from the beaches: rice fields, a dam, rubber and pine plantations and, on the longer packages, a waterfall in the forest.",
+    "The ATVs are automatic, so you don't need experience with gears. A guide rides with you and you get a helmet and water."
+  ],
+  island: [
+    "Island hopping is the classic Langkawi half-day by boat. You visit three islands in the archipelago south of the main island: a freshwater lake, an island known for eagles and a white sand beach.",
+    "There are two departures a day, morning and afternoon. Join the shared boat and pay per person, or charter a private boat for your group of up to 8."
+  ],
+  kayak: [
+    "Kayaking is the quiet way into the mangroves: no engine, so you hear the birds and can enter channels the boats can't reach.",
+    "A professional guide leads the group, and the trip includes pick-up, safety arrangements, water and lunch on a floating fish farm restaurant, with time for a swim."
+  ],
+  fishing: [
+    "The fishing trip is a private boat with a boatman for up to 5 people, for 4 hours. Choose day or night fishing, trolling or deep sea fishing.",
+    "Line and bait are included, and you decide where the trip starts."
+  ],
+  cruise: [
+    "The cruises are private trips on the water around Langkawi. The shop arranges the boat and the route for your group.",
+    "Ask on WhatsApp for the price, the times and what is included."
+  ]
+};
+
+export const WHICH = {
+  mangrove: "Short on time? Basic covers the main sights in 2 hours. Want a swim stop? Standard adds Beras Basah Island. Want the longest trip with fishing at Dangli Island? Take Premium.",
+  jetski: "First time on a jet ski or short on time? Package A. Want the mangrove too? Package B. Want the whole day with lunch? Package C.",
+  atv: "First ride or with children? Package C, 30 to 40 minutes. Want the waterfall? Package B, our most popular. Want the buffaloes too? Package A."
+};
