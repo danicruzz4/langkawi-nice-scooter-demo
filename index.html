@@ -1233,7 +1233,7 @@ function setLang(l) {
 var Q = "LANGKAWI NICE SCOOTER & CAR RENTAL, Jalan Pantai Tengah, Langkawi";
 var GMAPS = "https://www.google.com/maps?cid=10657244041606536234"; // the shop's own Google Maps listing (6.2823786, 99.7311311)
 $$(".maplink").forEach(function (a) { a.href = GMAPS; });
-$("#gmap").src = "https://maps.google.com/maps?q=6.2823786,99.7311311&z=17&output=embed";
+$("#gmap").src = "https://maps.google.com/maps?q=" + encodeURIComponent("LANGKAWI NICE SCOOTER & CAR RENTAL, 7PJJ+XF2 Langkawi, Kedah") + "&ll=6.2823786,99.7311311&z=17&output=embed"; // name + plus code of the listing, so the embed shows the business card, not bare coordinates
 
 /* ---------- WhatsApp: the shop's own number (Google Maps listing: +60 19-477 1755) ---------- */
 var WA_NUM = "60194771755";
