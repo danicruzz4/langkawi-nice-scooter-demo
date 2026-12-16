@@ -347,7 +347,7 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
 .lines a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;text-decoration:none;box-shadow:0 1px 0 var(--line);cursor:pointer;font-weight:500}
 .lines .icon{color:var(--sea2)}
 .gmap{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#dfe9e8;box-shadow:0 1px 0 var(--line)}
-.gmap iframe{width:100%;height:100%;border:0}
+.gmap iframe{width:100%;height:100%;border:0}.gmap{position:relative}.gmap-cover{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;padding:12px;text-decoration:none}.gmap-cover span{background:#fff;color:#1a73e8;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .bform{background:#fff;border-radius:28px;padding:clamp(22px,4vw,40px);box-shadow:var(--sh)}
 .days{font-weight:600;color:var(--sea2);min-height:1.4em}
 .bform .acts{margin-top:20px}
@@ -833,7 +833,7 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
     <ul class="cards3">
       <li class="rv tilt"><i><svg class="icon"><use href="#i-bike"/></svg></i><b data-i="wk.c1"></b><span data-i="wk.c1d"></span></li>
       <li class="rv tilt"><i><svg class="icon"><use href="#i-map"/></svg></i><b data-i="wk.c2"></b><span data-i="wk.c2d"></span><a href="#tours" data-i="wk.c2a"></a></li>
-      <li class="rv tilt"><i><svg class="icon"><use href="#i-pin"/></svg></i><b data-i="wk.c3"></b><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi · <span data-i="wk.c3d"></span></span><a class="maplink" href="https://www.google.com/maps/place/LANGKAWI+NICE+SCOOTER+%26+CAR+RENTAL/@6.2823786,99.7311311,17z/data=!4m6!3m5!1s0x304b8729cce2b1f3:0x93e622fdc89b1c2a!8m2!3d6.2823786!4d99.7311311!16s%2Fg%2F11hk010c8f" target="_blank" rel="noopener" data-i="ui.openMaps"></a> · <a class="maplink dirlink" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.2823786,99.7311311&amp;travelmode=driving" target="_blank" rel="noopener" data-i="ui.dir">Directions</a></li>
+      <li class="rv tilt"><i><svg class="icon"><use href="#i-pin"/></svg></i><b data-i="wk.c3"></b><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi · <span data-i="wk.c3d"></span></span><a class="maplink" href="https://www.google.com/maps/place/LANGKAWI+NICE+SCOOTER+%26+CAR+RENTAL/@6.2823786,99.7311311,17z/data=!4m6!3m5!1s0x304b8729cce2b1f3:0x93e622fdc89b1c2a!8m2!3d6.2823786!4d99.7311311!16s%2Fg%2F11hk010c8f" rel="noopener" data-i="ui.openMaps"></a> · <a class="maplink dirlink" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.2823786,99.7311311&amp;travelmode=driving" rel="noopener" data-i="ui.dir">Directions</a></li>
     </ul>
   </div>
 </section>
@@ -882,10 +882,10 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
       <div class="lines">
         <a data-wa="n.wa.msg"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp <span dir="ltr">+60 19-477 1755</span></a>
         <a href="tel:+60194771755"><svg class="icon"><use href="#i-call"/></svg><span dir="ltr">+60 19-477 1755</span></a>
-        <a class="maplink" href="https://www.google.com/maps/place/LANGKAWI+NICE+SCOOTER+%26+CAR+RENTAL/@6.2823786,99.7311311,17z/data=!4m6!3m5!1s0x304b8729cce2b1f3:0x93e622fdc89b1c2a!8m2!3d6.2823786!4d99.7311311!16s%2Fg%2F11hk010c8f" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></a>
-        <a class="maplink dirlink" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.2823786,99.7311311&amp;travelmode=driving" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span data-i="ui.dir">Directions</span></a>
+        <a class="maplink" href="https://www.google.com/maps/place/LANGKAWI+NICE+SCOOTER+%26+CAR+RENTAL/@6.2823786,99.7311311,17z/data=!4m6!3m5!1s0x304b8729cce2b1f3:0x93e622fdc89b1c2a!8m2!3d6.2823786!4d99.7311311!16s%2Fg%2F11hk010c8f" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></a>
+        <a class="maplink dirlink" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.2823786,99.7311311&amp;travelmode=driving" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span data-i="ui.dir">Directions</span></a>
       </div>
-      <div class="gmap"><iframe id="gmap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <div class="gmap"><iframe id="gmap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe><a class="maplink gmap-cover" aria-label="Open in Google Maps"><span data-i="ui.openMaps">Open in Google Maps</span></a></div>
     </div>
     <form class="bform rv" id="book-form" novalidate>
       <div class="grid2">
@@ -1241,7 +1241,7 @@ function setLang(l) {
 /* ---------- maps links ---------- */
 var Q = "LANGKAWI NICE SCOOTER & CAR RENTAL, Jalan Pantai Tengah, Langkawi";
 var GMAPS = "https://www.google.com/maps/place/LANGKAWI+NICE+SCOOTER+%26+CAR+RENTAL/@6.2823786,99.7311311,17z/data=!4m6!3m5!1s0x304b8729cce2b1f3:0x93e622fdc89b1c2a!8m2!3d6.2823786!4d99.7311311!16s%2Fg%2F11hk010c8f"; var GDIR = "https://www.google.com/maps/dir/?api=1&destination=6.2823786,99.7311311&travelmode=driving"; // the listing's own place URL (Google feature id), and directions to its exact coordinates: no search, no sponsored results on phones // the shop's own Google Maps listing (6.2823786, 99.7311311)
-$$(".maplink:not(.dirlink)").forEach(function (a) { a.href = GMAPS; }); $$(".dirlink").forEach(function (a) { a.href = GDIR; });
+$$(".maplink:not(.dirlink)").forEach(function (a) { a.href = GMAPS; a.removeAttribute("target"); }); $$(".dirlink").forEach(function (a) { a.href = GDIR; });
 $("#gmap").src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200!2d99.7311311!3d6.2823786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x304b8729cce2b1f3%3A0x93e622fdc89b1c2a!2sLANGKAWI%20NICE%20SCOOTER%20%26%20CAR%20RENTAL!5e0!3m2!1sen!2smy!4v1765880000000!5m2!1sen!2smy"; // name + plus code of the listing, so the embed shows the business card, not bare coordinates
 
 /* ---------- WhatsApp: the shop's own number (Google Maps listing: +60 19-477 1755) ---------- */
