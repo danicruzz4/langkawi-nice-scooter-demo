@@ -833,7 +833,7 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
     <ul class="cards3">
       <li class="rv tilt"><i><svg class="icon"><use href="#i-bike"/></svg></i><b data-i="wk.c1"></b><span data-i="wk.c1d"></span></li>
       <li class="rv tilt"><i><svg class="icon"><use href="#i-map"/></svg></i><b data-i="wk.c2"></b><span data-i="wk.c2d"></span><a href="#tours" data-i="wk.c2a"></a></li>
-      <li class="rv tilt"><i><svg class="icon"><use href="#i-pin"/></svg></i><b data-i="wk.c3"></b><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi · <span data-i="wk.c3d"></span></span><a class="maplink" target="_blank" rel="noopener" data-i="ui.openMaps"></a></li>
+      <li class="rv tilt"><i><svg class="icon"><use href="#i-pin"/></svg></i><b data-i="wk.c3"></b><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi · <span data-i="wk.c3d"></span></span><a class="maplink" href="https://maps.app.goo.gl/iDtuDbCgKNraL5W96" target="_blank" rel="noopener" data-i="ui.openMaps"></a></li>
     </ul>
   </div>
 </section>
@@ -882,7 +882,7 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
       <div class="lines">
         <a data-wa="n.wa.msg"><svg class="icon"><use href="#i-wa"/></svg>WhatsApp <span dir="ltr">+60 19-477 1755</span></a>
         <a href="tel:+60194771755"><svg class="icon"><use href="#i-call"/></svg><span dir="ltr">+60 19-477 1755</span></a>
-        <a class="maplink" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></a>
+        <a class="maplink" href="https://maps.app.goo.gl/iDtuDbCgKNraL5W96" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pin"/></svg><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></a>
       </div>
       <div class="gmap"><iframe id="gmap" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
@@ -1239,7 +1239,7 @@ function setLang(l) {
 
 /* ---------- maps links ---------- */
 var Q = "LANGKAWI NICE SCOOTER & CAR RENTAL, Jalan Pantai Tengah, Langkawi";
-var GMAPS = "https://www.google.com/maps?cid=10657244041606536234"; // the shop's own Google Maps listing (6.2823786, 99.7311311)
+var GMAPS = "https://maps.app.goo.gl/iDtuDbCgKNraL5W96"; // the shop's own Google Maps listing (6.2823786, 99.7311311)
 $$(".maplink").forEach(function (a) { a.href = GMAPS; });
 $("#gmap").src = "https://maps.google.com/maps?q=" + encodeURIComponent("LANGKAWI NICE SCOOTER & CAR RENTAL, 7PJJ+XF2 Langkawi, Kedah") + "&ll=6.2823786,99.7311311&z=17&output=embed"; // name + plus code of the listing, so the embed shows the business card, not bare coordinates
 
