@@ -1,6 +1,6 @@
 # Pasar la web a un dominio propio
 
-Ahora la web está en Netlify: https://langkawinice.netlify.app/ (repo conectado, rama main, sin build). Con dominio propio, añádelo en Netlify › Domain management y sigue los DNS que indique Netlify (en vez de los de GitHub de abajo).
+Ahora la web está en Vercel: https://langkawinice.vercel.app/ (repo conectado, rama main, sin build). Con dominio propio, añádelo en Vercel › Project › Settings › Domains y sigue los DNS que indique Vercel (en vez de los de GitHub de abajo).
 
 1. Compra el dominio (por ejemplo `langkawinice.com`).
 2. En el proveedor del dominio, crea estos registros DNS:
