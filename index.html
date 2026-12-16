@@ -1231,8 +1231,9 @@ function setLang(l) {
 
 /* ---------- maps links ---------- */
 var Q = "LANGKAWI NICE SCOOTER & CAR RENTAL, Jalan Pantai Tengah, Langkawi";
-$$(".maplink").forEach(function (a) { a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(Q); });
-$("#gmap").src = "https://maps.google.com/maps?q=" + encodeURIComponent(Q) + "&z=15&output=embed";
+var GMAPS = "https://www.google.com/maps?cid=10657244041606536234"; // the shop's own Google Maps listing (6.2823786, 99.7311311)
+$$(".maplink").forEach(function (a) { a.href = GMAPS; });
+$("#gmap").src = "https://maps.google.com/maps?q=6.2823786,99.7311311&z=17&output=embed";
 
 /* ---------- WhatsApp: the shop's own number (Google Maps listing: +60 19-477 1755) ---------- */
 var WA_NUM = "60194771755";
@@ -2266,7 +2267,7 @@ $("#vthumbs").addEventListener("click", function (e) { var b = e.target.closest(
   // newest Google Maps reviews, copied from the public listing on 15 Dec 2026 (shown until the Places API connection is on)
   var SNAP = { reviews: [{"author": "leju yulian", "rating": 5, "text": "A serious and trustworthy professional. The scooter I rented was in good condition, as were the helmets he provided.", "when": "Dec 2026 · translated from French by Google"}, {"author": "Axel Jr Agnofe", "rating": 5, "text": "Very good experience. I rented a scooter for few days and it was great. Texted them on whatsapp before and they are very responsive, very nice and very understanding. I recommend it wholeheartedly.", "when": "Dec 2026"}, {"author": "Nadia N", "rating": 5, "text": "Such lovely and trustworthy people! We rented the 160cc ADV scooter for a week and had a great experience. We also booked the 4-hour jet ski tour, which turned out to be the highlight of our trip! Highly recommended!", "when": "Dec 2026"}, {"author": "Mariusz Heliński", "rating": 5, "text": "Very friendly and helpful staff. The scooters are in excellent condition and well-maintained. The paperwork is minimal. I highly recommend them. ☺️", "when": "Dec 2026"}, {"author": "Laura Berenguer", "rating": 5, "text": "Súper profesionales y muy amables. Coches y motos en buen estado con precios competitivos :)", "when": "Dec 2026 · in Spanish"}, {"author": "Remco de Man", "rating": 5, "text": "Rented a scooter for an afternoon. Good price and good service. The staff was very friendly.", "when": "Dec 2026"}, {"author": "Paul Rollet", "rating": 5, "text": "Very kind and lovely rental place, with good price and had no problem with the bike in 5 days !", "when": "Dec 2026"}, {"author": "Badreddine kelil", "rating": 5, "text": "Great scooter rental experience in Langkawi 😁 Very friendly and helpful staff, reasonable prices, and an easy rental process. Highly recommended to anyone looking to explore the island by scooter. Thank you for the excellent service! 😊", "when": "Dec 2026"}] };
   var link = $("#rv-link"), track = $("#rv-track"), empty = $("#rv-empty"), dots = $("#rv-dots"), live = SNAP;
-  link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(Q);
+  link.href = GMAPS;
   $("#rv-dist").innerHTML = DIST.map(function (d) { return "<li><span>" + d[0] + '★</span><i><b style="width:' + (d[1] / TOTAL * 100).toFixed(1) + '%"></b></i><span>' + d[1] + "</span></li>"; }).join("");
   function stars(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= Math.round(n) ? "★" : "☆"; return s; }
   function paint() {
