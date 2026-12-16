@@ -1,5 +1,7 @@
 # Pasar la web a un dominio propio
 
+Ahora la web está en Netlify: https://langkawinice.netlify.app/ (repo conectado, rama main, sin build). Con dominio propio, añádelo en Netlify › Domain management y sigue los DNS que indique Netlify (en vez de los de GitHub de abajo).
+
 1. Compra el dominio (por ejemplo `langkawinice.com`).
 2. En el proveedor del dominio, crea estos registros DNS:
    - `A` para `@` → 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153

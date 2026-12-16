@@ -4,7 +4,7 @@
 // Option keys (o) are the same as window.NICE_PRICING.OPTIONS in index.html, so "Book online" opens the same flow.
 
 export const BRAND = "Langkawi Nice Scooter and Car Rental";
-export const SITE = "https://danicruzz4.github.io/langkawi-nice-scooter-demo/";
+export const SITE = "https://langkawinice.netlify.app/";
 export const WA = "60194771755";
 
 const T = (text, note) => ({ text, tbc: true, note: note || text });
