@@ -7,9 +7,14 @@ import { PAGES, OPTIONS, UNITS, BRAND, SITE, WA, MANGROVES_TEXT, STOP_DESC, ABOU
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "tours");
-const IMG = { mangrove: "mangrove", kayak: "kayak", portada: "portada", island: "island", jetski: "jetski", fishing: "fishing", cruiseSun: "cruiseSun", cruiseDay: "cruiseDay", atv: "atv", atv2: "atv2" };
+const IMG = { fishing2: "fishing2", fishing3: "fishing3", mangrove: "mangrove", mangrove2: "mangrove2", mangrove3: "mangrove3", mangrove4: "mangrove4", kayak: "kayak", portada: "portada", island: "island", jetski: "jetski", fishing: "fishing", cruiseSun: "cruiseSun", cruiseDay: "cruiseDay", atv: "atv", atv2: "atv2" };
 const ALT = {
   mangrove: "Tour boat on a mangrove river between limestone cliffs, eagle overhead",
+  mangrove2: "Boats on the Kilim river between forested hills (Unsplash photo by Oliver)",
+  mangrove3: "Kilim Geoforest Park sign on a limestone cliff by the river (Unsplash photo by Abdulrhman Alkhnaifer)",
+  mangrove4: "Mangrove trees standing in the water with boats behind (Unsplash photo by Rajesh Ram)",
+  fishing2: "Fishing rods lined up on a boat (Unsplash photo by Richard R)",
+  fishing3: "Fishing line cast over a calm sea (Unsplash photo by alicharmant)",
   kayak: "Kayakers paddling through a mangrove channel",
   portada: "Jet ski between limestone islands in Langkawi at sunset",
   island: "Long-tail boats on a white beach with turquoise water",
@@ -102,7 +107,8 @@ function page(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(p.title)} · ${esc(BRAND)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="robots" content="noindex">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${SITE}tours/${p.slug}/">
 <meta name="theme-color" content="#071a22">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(BRAND)}">
@@ -128,7 +134,7 @@ function page(p) {
 <main class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span>›</span><a href="../../#tours">Tours</a><span>›</span><span aria-current="page">${esc(p.title)}</span></nav>
   <div class="ttl"><h1>${esc(p.title)}</h1><span class="dbadge">${esc(p.badge)}</span>${(p.tags || []).map(t => '<span class="dbadge alt">' + esc(t) + "</span>").join("")}</div>
-  <div class="gal" id="gal">${gal}</div>
+  <div class="gal" id="gal" style="--n:${Math.max(1, p.gallery.length - 1)}">${gal}</div>
   <nav class="ttabs" aria-label="Sections">${tabs.map(t => '<a href="#' + t[0] + '">' + esc(t[1]) + "</a>").join("")}</nav>
   <div class="lay">
     <div class="main">
@@ -140,7 +146,7 @@ ${S.join("\n")}
 </main>
 <div class="mbar" id="mbar"><div><small id="mbar-from">${esc(pr.txt.startsWith("from") ? "From" : "")}</small><b id="mbar-price">${esc(pr.txt.replace(/^from /, ""))}</b><small id="mbar-unit">${esc(pr.unit)}</small></div><a class="btn" href="#book">Book</a></div>
 <footer class="ft"><div class="wrap ft-in"><a class="logo" href="../../"><span class="logo-mark">N</span><span class="logo-tx"><b>Langkawi Nice</b><span>Scooter and Car Rental</span></span></a><span>No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi · WhatsApp <a href="https://wa.me/${WA}" dir="ltr">+60 19-477 1755</a></span></div>
-<p class="disc">Propuesta de diseño, no es la web oficial del negocio</p></footer>
+</footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><img alt=""><p></p><button class="x" type="button" aria-label="Close">×</button><button class="pv" type="button" aria-label="Previous">‹</button><button class="nx" type="button" aria-label="Next">›</button></div>
 <script type="application/json" id="tour-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>
 <script src="../../assets/tour.js" defer></script>
@@ -156,7 +162,7 @@ function index() {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tours · ${esc(BRAND)}</title><meta name="description" content="Tours and activities from ${esc(BRAND)}, Pantai Tengah, Langkawi.">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#071a22">
+<meta name="robots" content="index, follow"><link rel="canonical" href="${SITE}tours/"><meta name="theme-color" content="#071a22">
 <meta property="og:title" content="Tours · ${esc(BRAND)}"><meta property="og:image" content="${SITE}assets/og/portada.jpg"><meta property="og:url" content="${SITE}tours/">
 <link rel="stylesheet" href="../assets/tour.css"></head><body class="tidx">
 <header class="hd"><div class="wrap hd-in"><a class="logo" href="../"><span class="logo-mark">N</span><span class="logo-tx"><b>Langkawi Nice</b><span>Scooter and Car Rental</span></span></a>
@@ -164,7 +170,7 @@ function index() {
 <main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span>›</span><span aria-current="page">Tours</span></nav><div class="ttl"><h1>All tours</h1></div>
 ${groups.map(g => '<section class="blk rel"><h2>' + esc(g[0]) + '</h2><div class="rgrid">' + g[1].map(s => card(s).replace(/href="\.\.\//, 'href="').replace(/\.\.\/\.\.\/assets/g, "../assets")).join("") + "</div></section>").join("\n")}
 </main>
-<footer class="ft"><div class="wrap ft-in"><span>${esc(BRAND)} · No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></div><p class="disc">Propuesta de diseño, no es la web oficial del negocio</p></footer>
+<footer class="ft"><div class="wrap ft-in"><span>${esc(BRAND)} · No 116, Kg Padang Puteh, Jalan Pantai Tengah, 07000 Langkawi</span></div></footer>
 </body></html>
 `;
 }
@@ -172,4 +178,6 @@ ${groups.map(g => '<section class="blk rel"><h2>' + esc(g[0]) + '</h2><div class
 if (existsSync(OUT)) rmSync(OUT, { recursive: true });
 for (const p of PAGES) { const d = join(OUT, p.slug); mkdirSync(d, { recursive: true }); writeFileSync(join(d, "index.html"), page(p)); }
 writeFileSync(join(OUT, "index.html"), index());
+writeFileSync(join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ["", "tours/"].concat(PAGES.map(p => "tours/" + p.slug + "/")).map(u => "  <url><loc>" + SITE + u + "</loc></url>").join("\n") + "\n</urlset>\n");
+writeFileSync(join(ROOT, "robots.txt"), "User-agent: *\nAllow: /\n\nSitemap: " + SITE + "sitemap.xml\n");
 console.log(PAGES.length + " pages + index");

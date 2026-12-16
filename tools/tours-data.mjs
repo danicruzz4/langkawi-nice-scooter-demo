@@ -108,7 +108,7 @@ const pages = [];
 
 pages.push({
   slug: "mangrove-tour", title: "Mangrove Tour Package", badge: "2 – 4 hours", group: "mangrove", photo: "mangrove",
-  gallery: ["mangrove", "kayak", "portada", "island"],
+  gallery: ["mangrove", "mangrove2", "mangrove3", "mangrove4"],
   overview: "A private boat for your group through the Kilim mangroves, from the caves to the open Andaman Sea. Choose 2, 3 or 4 hours: every package keeps the main sights and Premium adds Dangli Island.",
   facts: { Duration: "2, 3 or 4 hours", "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
   mangroves: true, matrix: mgMatrix(), matrixTitle: "Compare the packages",
@@ -121,7 +121,7 @@ pages.push({
 });
 MG_PKG.forEach((p, i) => pages.push({
   slug: p.slug, title: "Mangrove Tour · " + p.name, short: p.name, badge: p.dur, group: "mangrove", photo: "mangrove",
-  gallery: ["mangrove", "kayak", "portada", "island"],
+  gallery: ["mangrove", "mangrove2", "mangrove3", "mangrove4"],
   overview: [
     "Two hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles overhead, the view out to the Andaman Sea and the Crocodile Cave.",
     "Three hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles, the Andaman Sea and the Crocodile Cave, with more time on the water than the Basic package.",
@@ -140,7 +140,7 @@ MG_PKG.forEach((p, i) => pages.push({
 
 pages.push({
   slug: "mangrove-sharing-boat", title: "Mangrove Sharing Boat", badge: "Shared boat", group: "mangrove", photo: "mangrove",
-  gallery: ["mangrove", "kayak", "island"],
+  gallery: ["mangrove4", "mangrove2", "mangrove", "mangrove3"],
   overview: "Join a shared boat through the Kilim mangroves and pay per person. Hotel pick-up and return, a guide and a lunch stop are included; choose the option without food, with fried rice or with BBQ seafood.",
   facts: { Duration: T("Confirmed on WhatsApp", "sharing boat duration"), "Tour type": "Sharing boat", "Group size": T("Shared boat, confirmed on WhatsApp", "sharing boat group size"), Pickup: "Hotel pick-up and return included", "Cancellation policy": CANCEL },
   mangroves: true,
@@ -230,7 +230,7 @@ pages.push({
 
 pages.push({
   slug: "mangrove-kayaking", title: "Langkawi Mangrove Kayaking", badge: "Guided", group: "kayak", photo: "kayak",
-  gallery: ["kayak", "mangrove", "island"],
+  gallery: ["kayak", "mangrove4", "mangrove2"],
   overview: "Paddle a kayak through the mangrove channels with a professional guide, then stop for lunch at a floating fish farm restaurant and a swim. Choose fun kayaking or the professional tour.",
   facts: { Duration: T("Confirmed on WhatsApp", "kayak duration"), "Tour type": "Guided kayak tour", "Group size": T("Confirmed on WhatsApp", "kayak group size"), Pickup: "Pick-up included", "Cancellation policy": CANCEL },
   mangroves: true,
@@ -244,7 +244,7 @@ pages.push({
 
 pages.push({
   slug: "fishing-trip", title: "Fishing Trip", badge: "4 hours", group: "fishing", photo: "fishing",
-  gallery: ["fishing", "cruiseSun", "island"],
+  gallery: ["fishing", "fishing2", "fishing3"],
   overview: "Four hours at sea on your own boat with a boatman: day fishing or trolling. Up to 5 people per boat; you choose the starting point.",
   facts: { Duration: "4 hours", "Tour type": "Private boat", "Group size": "Up to 5 people per boat", Pickup: "Starting point of your choice", "Cancellation policy": CANCEL },
   itinerary: [{ text: "Departure from the starting point you choose" }, { text: "4 hours fishing: day fishing or trolling" }],
