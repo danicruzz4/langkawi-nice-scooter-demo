@@ -42,7 +42,6 @@ export const UNITS = { boat: "per boat", pp: "per person", pptbc: "per person (t
 
 const BRING = ["Swimwear", "A change of clothes", "Towel", "Sunscreen"];
 const BRING_ATV = ["Clothes that can get dirty", "Closed shoes", "Sunscreen"];
-const CANCEL = T("Online deposit: refundable up to 72 h before the start. Other terms confirmed on WhatsApp.", "tour cancellation policy");
 const PICK_WA = T("Pickup time confirmed on WhatsApp", "pickup / start time");
 
 const MANGROVES = "Mangroves are forests that grow in salt water, on the strip where the land meets the sea. Their roots stand above the mud like stilts, so the trees can breathe when the tide comes in. They hold the coast together and soften waves and storms, and fish, crabs, monkeys, otters and birds of prey shelter and feed among them. Kilim is part of the Langkawi UNESCO Global Geopark.";
@@ -110,7 +109,7 @@ pages.push({
   slug: "mangrove-tour", title: "Mangrove Tour Package", badge: "2 – 4 hours", group: "mangrove", photo: "mangrove",
   gallery: ["mangrove", "mangrove2", "mangrove3", "mangrove4"],
   overview: "A private boat for your group through the Kilim mangroves, from the caves to the open Andaman Sea. Choose 2, 3 or 4 hours: every package keeps the main sights and Premium adds Dangli Island.",
-  facts: { Duration: "2, 3 or 4 hours", "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
+  facts: { Duration: "2, 3 or 4 hours", "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA },
   mangroves: true, matrix: mgMatrix(), matrixTitle: "Compare the packages",
   list: MG_PKG.map(p => ({ name: p.name, sub: p.dur + " · RM " + p.price + " per boat", href: "../" + p.slug + "/" })),
   incl: ["Private boat for your group (1 – 10 people)", "Every stop of the package you choose"], inclTbc: true,
@@ -127,7 +126,7 @@ MG_PKG.forEach((p, i) => pages.push({
     "Three hours by private boat through the Kilim mangroves: the Bat Cave, a floating fish farm, eagles, the Andaman Sea and the Crocodile Cave, with more time on the water than the Basic package.",
     "Four hours by private boat, the longest mangrove trip: the river cruise and main sights and time at Dangli Island, where you can feed the fish."
   ][i] + " The price is for the whole boat, from 1 to 10 people.",
-  facts: { Duration: p.dur, "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA, "Cancellation policy": CANCEL },
+  facts: { Duration: p.dur, "Tour type": "Private boat", "Group size": "1 – 10 people per boat", Pickup: PICK_WA },
   mangroves: true,
   itinerary: p.stops.map(s => ({ text: MG[s[0]], tag: s[1] === "stop" ? "Stop" : s[1] === "optional" ? "Optional" : "" })),
   matrix: mgMatrix(), matrixTitle: "What each package adds", current: i,
@@ -142,7 +141,7 @@ pages.push({
   slug: "mangrove-sharing-boat", title: "Mangrove Sharing Boat", badge: "Shared boat", group: "mangrove", photo: "mangrove",
   gallery: ["mangrove4", "mangrove2", "mangrove", "mangrove3"],
   overview: "Join a shared boat through the Kilim mangroves and pay per person. Hotel pick-up and return, a guide and a lunch stop are included; choose the option without food, with fried rice or with BBQ seafood.",
-  facts: { Duration: T("Confirmed on WhatsApp", "sharing boat duration"), "Tour type": "Sharing boat", "Group size": T("Shared boat, confirmed on WhatsApp", "sharing boat group size"), Pickup: "Hotel pick-up and return included", "Cancellation policy": CANCEL },
+  facts: { Duration: T("Confirmed on WhatsApp", "sharing boat duration"), "Tour type": "Sharing boat", "Group size": T("Shared boat, confirmed on WhatsApp", "sharing boat group size"), Pickup: "Hotel pick-up and return included" },
   mangroves: true,
   itineraryTitle: "Possible stops (from the leaflet)",
   itinerary: ["Mangrove river cruise", "Eagle feeding", "Monkey feeding", "Crocodile Cave", "Gorilla Mountain", "Bat Cave", "Kilim Geopark icon", "Andaman Sea cruise (view of Thailand)", "Shoes Island", "Dangli Island"].map(t => ({ text: t })),
@@ -157,7 +156,7 @@ pages.push({
   slug: "jetski-tour", title: "JetSki Tour", badge: "3 – 6 hours", group: "jetski", photo: "portada",
   gallery: ["portada", "jetski", "island", "mangrove"],
   overview: "Ride your own jet ski between the limestone islands south of Langkawi. Package A takes 3 hours with snorkelling, B and C add the mangrove of Tubah Island and Kuah, and C is the full 6-hour day with a seafood lunch.",
-  facts: { Duration: "3, 4 or 6 hours", "Tour type": "Private jet ski", "Group size": "Single or double jet ski", Pickup: PICK_WA, "Cancellation policy": CANCEL },
+  facts: { Duration: "3, 4 or 6 hours", "Tour type": "Private jet ski", "Group size": "Single or double jet ski", Pickup: PICK_WA },
   matrix: jMatrix(), matrixTitle: "Compare the packages",
   list: J_PKG.map(p => ({ name: p.name + (p.mangrove ? " · Includes mangrove" : ""), sub: p.dur + " · " + p.prices, href: "../" + p.slug + "/" })),
   incl: [], inclTbc: true, start: [PICK_WA], bring: BRING,
@@ -173,7 +172,7 @@ J_PKG.forEach((p, i) => pages.push({
     "Four hours on your own jet ski, out to the mangrove of Tubah Island, Eagle Square in Kuah and six private islands along the limestone coast.",
     "The full six-hour day on your own jet ski: islands, snorkelling, the mangrove, Dayang Bunting and a stop at a seafood restaurant before Eagle Square in Kuah."
   ][i] + " Prices: " + p.prices + ".",
-  facts: { Duration: p.dur, "Tour type": "Private jet ski", "Group size": "Single or double jet ski", Pickup: PICK_WA, "Cancellation policy": CANCEL },
+  facts: { Duration: p.dur, "Tour type": "Private jet ski", "Group size": "Single or double jet ski", Pickup: PICK_WA },
   itinerary: p.stops.map(k => ({ text: J[k] })),
   matrix: jMatrix(), matrixTitle: "What each package adds", current: i,
   incl: [], inclTbc: true, start: [PICK_WA], bring: BRING,
@@ -187,7 +186,7 @@ pages.push({
   slug: "atv-adventure", title: "ATV Adventure", badge: "30 – 90 min", group: "atv", photo: "atv",
   gallery: ["atv", "atv2"],
   overview: "Ride an automatic ATV with a guide through paddy fields, a water dam and rubber and pine plantations. The longer packages reach a hidden waterfall, and Package A adds a buffalo farm where you feed the buffaloes.",
-  facts: { Duration: "30 – 90 min", "Tour type": "Guided ATV ride", "Group size": T("Passengers per ATV confirmed on WhatsApp", "passengers per ATV"), Pickup: T("Pickup and meeting point confirmed on WhatsApp", "ATV pickup and meeting point"), "Cancellation policy": CANCEL },
+  facts: { Duration: "30 – 90 min", "Tour type": "Guided ATV ride", "Group size": T("Passengers per ATV confirmed on WhatsApp", "passengers per ATV"), Pickup: T("Pickup and meeting point confirmed on WhatsApp", "ATV pickup and meeting point") },
   risk: true, matrix: aMatrix(), matrixTitle: "Compare the packages",
   list: A_PKG.map(p => ({ name: p.name + (p.popular ? " · Most popular" : ""), sub: p.dur + " · RM " + p.price + " per ATV", href: "../" + p.slug + "/" })),
   incl: ["Helmet", "Drinking water", "Guide", "Automatic ATV"], inclTbc: true,
@@ -204,7 +203,7 @@ A_PKG.forEach((p, i) => pages.push({
     "Our most popular ride, 50 to 70 minutes: paddy fields, a water dam, rubber and pine plantations and a hidden waterfall.",
     "A short first ride of 30 to 40 minutes through paddy fields, past a water dam and into a rubber tree plantation."
   ][i] + " Automatic ATV with helmet, water and a guide. RM " + p.price + " per ATV.",
-  facts: { Duration: p.dur, "Tour type": "Guided ATV ride", "Group size": T("Passengers per ATV confirmed on WhatsApp", "passengers per ATV"), Pickup: T("Pickup and meeting point confirmed on WhatsApp", "ATV pickup and meeting point"), "Cancellation policy": CANCEL },
+  facts: { Duration: p.dur, "Tour type": "Guided ATV ride", "Group size": T("Passengers per ATV confirmed on WhatsApp", "passengers per ATV"), Pickup: T("Pickup and meeting point confirmed on WhatsApp", "ATV pickup and meeting point") },
   risk: true,
   itinerary: p.stops.map(k => ({ text: k === "rubber" && p.rubberLabel ? p.rubberLabel : A[k] })),
   matrix: aMatrix(), matrixTitle: "What each package adds", current: i,
@@ -219,7 +218,7 @@ pages.push({
   slug: "island-hopping", title: "Island Hopping", badge: "4 hours", group: "island", photo: "island",
   gallery: ["island", "cruiseDay", "jetski"],
   overview: "Three islands in one morning or afternoon: the freshwater lake of Pulau Dayang Bunting, Pulau Singa Besar and the white beach of Pulau Beras Basah. Join the shared boat per person or charter a private boat for up to 8.",
-  facts: { Duration: "9:00 – 13:00 or 14:00 – 18:00", "Tour type": "Shared tour or private charter", "Group size": "Charter boat up to 8 people", Pickup: "Free transport from hotels in the Cenang area", "Cancellation policy": CANCEL },
+  facts: { Duration: "9:00 – 13:00 or 14:00 – 18:00", "Tour type": "Shared tour or private charter", "Group size": "Charter boat up to 8 people", Pickup: "Free transport from hotels in the Cenang area" },
   itinerary: [{ text: "Pulau Dayang Bunting (Lake of Pregnant Maiden)" }, { text: "Pulau Singa Besar" }, { text: "Pulau Beras Basah" }],
   incl: ["Free transport from hotels and resorts in the Cenang area"], inclTbc: true, notIncl: ["Dayang Bunting entrance fee, paid on the day"],
   start: ["Morning departure 9:00 – 13:00", "Afternoon departure 14:00 – 18:00", PICK_WA], bring: BRING,
@@ -232,7 +231,7 @@ pages.push({
   slug: "mangrove-kayaking", title: "Langkawi Mangrove Kayaking", badge: "Guided", group: "kayak", photo: "kayak",
   gallery: ["kayak", "mangrove4", "mangrove2"],
   overview: "Paddle a kayak through the mangrove channels with a professional guide, then stop for lunch at a floating fish farm restaurant and a swim. Choose fun kayaking or the professional tour.",
-  facts: { Duration: T("Confirmed on WhatsApp", "kayak duration"), "Tour type": "Guided kayak tour", "Group size": T("Confirmed on WhatsApp", "kayak group size"), Pickup: "Pick-up included", "Cancellation policy": CANCEL },
+  facts: { Duration: T("Confirmed on WhatsApp", "kayak duration"), "Tour type": "Guided kayak tour", "Group size": T("Confirmed on WhatsApp", "kayak group size"), Pickup: "Pick-up included" },
   mangroves: true,
   itinerary: [{ text: "Guided paddle through the mangrove channels" }, { text: "Lunch at a floating fish farm restaurant" }, { text: "Swim break" }],
   incl: ["Pick-up", "Safety arrangements", "Drinking water", "Professional guide", "Lunch at a floating fish farm restaurant"], inclTbc: true,
@@ -246,7 +245,7 @@ pages.push({
   slug: "fishing-trip", title: "Fishing Trip", badge: "4 hours", group: "fishing", photo: "fishing",
   gallery: ["fishing", "fishing2", "fishing3"],
   overview: "Four hours at sea on your own boat with a boatman: day fishing or trolling. Up to 5 people per boat; you choose the starting point.",
-  facts: { Duration: "4 hours", "Tour type": "Private boat", "Group size": "Up to 5 people per boat", Pickup: "Starting point of your choice", "Cancellation policy": CANCEL },
+  facts: { Duration: "4 hours", "Tour type": "Private boat", "Group size": "Up to 5 people per boat", Pickup: "Starting point of your choice" },
   itinerary: [{ text: "Departure from the starting point you choose" }, { text: "4 hours fishing: day fishing or trolling" }],
   incl: ["Boat and boatman", "Fishing line", "Bait"], inclTbc: true,
   start: ["Daily, by arrangement", PICK_WA], bring: BRING,
@@ -261,7 +260,7 @@ pages.push({
   slug: c[0], title: c[1], badge: "Cruise", group: "cruise", photo: c[3],
   gallery: [c[3], c[3] === "cruiseSun" ? "cruiseDay" : "cruiseSun", "island"],
   overview: c[4] + " Ask the shop on WhatsApp for the price, the times and what is included.",
-  facts: { Duration: T("Confirmed on WhatsApp", "cruise duration"), "Tour type": "Private cruise", "Group size": T("Confirmed on WhatsApp", "cruise group size"), Pickup: PICK_WA, "Cancellation policy": CANCEL },
+  facts: { Duration: T("Confirmed on WhatsApp", "cruise duration"), "Tour type": "Private cruise", "Group size": T("Confirmed on WhatsApp", "cruise group size"), Pickup: PICK_WA },
   itinerary: [T("Route confirmed on WhatsApp", "cruise route")].map(x => x),
   incl: [], inclTbc: true, start: [PICK_WA], bring: BRING,
   good: [T("Price on request: ask on WhatsApp", "cruise price")],
@@ -418,19 +417,17 @@ export const FAQ = {
     ["Do we share the boat with other people?", "No. The Basic, Standard and Premium packages are private. If you prefer to pay per person and share, see the Mangrove Sharing Boat."],
     ["What is the difference between the packages?", "Length and stops. Basic and Standard visit the same sights in 2 and 3 hours. Premium is 4 hours and adds the river cruise, Dangli Island and fish feeding."],
     ["Are park fees included?", "Park entrance fees are paid on the day. The shop tells you the amount on WhatsApp."],
-    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start. The rest is paid at the shop on the day."],
-    ["What happens if the weather is bad?", "If the shop cancels for weather, sea conditions or safety, the deposit is refunded in full."]
+    ["Can I book online?", "Book on WhatsApp or at the counter. The shop confirms availability, the start time and the final price. You pay at the shop on the day."]
   ],
   sharing: [
     ["What is included?", "Hotel pick-up and return, the boat trip with a guide and a lunch stop. The price depends on the lunch: without food RM 100, fried rice RM 120 or BBQ seafood RM 150 per person."],
     ["How long does it last?", "The shop confirms the duration and pick-up time on WhatsApp."],
-    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+    ["Can I book online?", "Book on WhatsApp or at the counter. The shop confirms availability, the start time and the final price. You pay at the shop on the day."]
   ],
   jetski: [
     ["What is a single or double jet ski?", "Single is one person on the jet ski. Double is two people on the same jet ski, and the price is per jet ski."],
     ["Which packages include the mangrove?", "Packages B and C. Package A is the short trip with snorkelling."],
-    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start. The rest is paid at the shop on the day."],
-    ["What happens if the sea is rough?", "If the shop cancels for weather, sea conditions or safety, the deposit is refunded in full."]
+    ["Can I book online?", "Book on WhatsApp or at the counter. The shop confirms availability, the start time and the final price. You pay at the shop on the day."]
   ],
   atv: [
     ["What are the opening hours?", "Every day from 9:00 to 17:00. On Friday the ATVs stop from 12:00 to 14:00."],
@@ -442,7 +439,7 @@ export const FAQ = {
     ["How much does it cost?", "On the shared boat, RM 55 per adult and RM 35 per child. A private charter boat for up to 8 people is RM 350."],
     ["Is hotel transport included?", "Transport from hotels in Pantai Cenang is free. For other areas, ask on WhatsApp."],
     ["Is there an entry fee at Dayang Bunting?", "The shop confirms the amount on WhatsApp. It is paid on the day."],
-    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+    ["Can I book online?", "Book on WhatsApp or at the counter. The shop confirms availability, the start time and the final price. You pay at the shop on the day."]
   ],
   kayak: [
     ["Is the price per person?", "The shop is confirming whether the price is per person. Ask on WhatsApp before you book."],
@@ -452,7 +449,7 @@ export const FAQ = {
   fishing: [
     ["How many people fit on the boat?", "Up to 5 people. The price is for the whole boat."],
     ["What is included?", "The boatman, the boat, line and bait for 4 hours."],
-    ["Can I book online?", "Yes. You pay a 10% deposit online, refundable up to 72 hours before the start."]
+    ["Can I book online?", "Book on WhatsApp or at the counter. The shop confirms availability, the start time and the final price. You pay at the shop on the day."]
   ],
   cruise: [
     ["How much does a cruise cost?", "The shop gives the price on WhatsApp, depending on the cruise, the date and the size of your group."],

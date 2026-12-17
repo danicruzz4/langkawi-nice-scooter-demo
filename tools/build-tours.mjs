@@ -83,7 +83,7 @@ function page(p) {
   S.push('<section class="blk two" id="included"><div><h2>What\'s included</h2><ul class="inc">' + inc + '</ul></div><div><h2>Not included</h2><ul class="exc">' + notInc + "</ul></div></section>");
   S.push('<section class="blk" id="start"><h2>Start time &amp; pickup</h2><ul class="dots">' + p.start.map(x => "<li>" + val(x) + "</li>").join("") + "</ul></section>");
   S.push('<section class="blk" id="bring"><h2>What to bring</h2><ul class="chips">' + p.bring.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>");
-  S.push('<section class="blk" id="good"><h2>Good to know</h2><ul class="dots">' + p.good.map(x => "<li>" + val(x) + "</li>").join("") + "<li>" + val(p.facts["Cancellation policy"]) + "</li></ul></section>");
+  S.push('<section class="blk" id="good"><h2>Good to know</h2><ul class="dots">' + p.good.map(x => "<li>" + val(x) + "</li>").join("") + "</ul></section>");
   const gk = p.slug === "mangrove-sharing-boat" ? "sharing" : p.group;
   if (TIPS[gk]) S.push('<section class="blk" id="tips"><h2>Tips for the day</h2><ul class="dots">' + TIPS[gk].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></section>");
   if (FAQ[gk]) S.push('<section class="blk" id="faq"><h2>Questions</h2><div class="faq">' + FAQ[gk].map(q => "<details><summary>" + esc(q[0]) + "</summary><p>" + esc(q[1]) + "</p></details>").join("") + "</div></section>");
@@ -99,7 +99,7 @@ function page(p) {
     '<p class="bk-est" id="bk-est" aria-live="polite"></p><p class="bk-other" id="bk-other"></p>' +
     '<button class="btn btn--wa" type="button" id="bk-wa">' + '<svg><use href="#i-wa"/></svg><span>Book on WhatsApp</span></button>' +
     '<a class="btn btn--dark" id="bk-online" href="../../#planner">Book online</a><p class="bk-note" id="bk-note"></p>' +
-    '<p class="bk-small">10% deposit online, the rest on the day. Times are Langkawi time (UTC+8).</p></div></aside>';
+    '<p class="bk-small">Book on WhatsApp, pay at the shop on the day. Times are Langkawi time (UTC+8).</p></div></aside>';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
