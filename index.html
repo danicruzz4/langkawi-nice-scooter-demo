@@ -902,7 +902,7 @@ html[dir=rtl] .marq-track{animation-name:marqr}@keyframes marqr{to{transform:tra
         <div class="fld full"><label for="n-msg" data-i="f.message">Message (optional)</label><textarea id="n-msg" name="message" data-i-ph="n.fMsgPh"></textarea></div>
       </div>
       <div class="rquote" id="n-quote" aria-live="polite"></div>
-      <label class="chk" id="n-accept-wrap"><input type="checkbox" id="n-accept"> <span data-i="r.accept">I have read the rental cancellation policy and accept it.</span></label>
+      <label class="chk" id="n-accept-wrap" hidden><input type="checkbox" id="n-accept"> <span data-i="r.accept">I have read the rental cancellation policy and accept it.</span></label>
       <p class="form-err" id="n-err" role="alert"></p>
       <div class="acts">
         <button class="btn" type="submit" id="n-submit">Pay deposit</button>
@@ -1926,7 +1926,7 @@ function calcDays() {
 function renderR() {
   calcDays(); rq = null;
   var k = rOpt(), online = rOnline(), h = "";
-  $("#n-accept-wrap").hidden = !online; $("#n-secure").hidden = !online;
+  $("#n-accept-wrap").hidden = true; $("#n-secure").hidden = !online;
   nhotel.closest(".fld").hidden = nwhere.value !== "hotel";
   if (!nveh.value) { nsub.textContent = t("r.pay0"); nq.innerHTML = ""; return; }
   if (!online) {
@@ -1942,9 +1942,7 @@ function renderR() {
         '<p class="pol ok">' + esc(t("pl.note")) + "</p>" + (function () { var fv = FLEET.filter(function (x) { return x.id === nveh.value; })[0]; return fv && (fv.season || fv.varies) ? '<p class="note">' + esc(t("se.quote")) + "</p>" : ""; })() + (PL_TEST ? '<p class="note">' + esc(t("pl.test")) + "</p>" : "");
       nq.innerHTML = h; nsub.textContent = t("pl.pay"); return;
     }
-    h = "<ul><li><span>" + esc(t("n.days").replace("{n}", r.q.days)) + " × " + sen(o.perDay) + "</span><b>" + sen(r.q.total) + '</b></li></ul><div class="rsplit"><div><small>' + esc(t("b.dep")) + "</small><b>" + sen(r.q.deposit) + "</b></div><div><small>" + esc(t("r.bal")) + "</small><b>" + sen(r.q.balance) + "</b></div></div>" + '<p class="pol ok">' + esc(t("r.cash")) + "</p>" +
-      '<p class="pol ' + (r.q.refundableAtPurchase ? "ok" : "no") + '">' + esc(r.q.refundableAtPurchase ? t("b.free").replace("{d}", fmtLocal(r.q.cancelDeadline)) : t("r.nonref")) + "</p>" +
-      '<p class="note">' + esc(t("r.policy")) + "</p>";
+    h = "<ul><li><span>" + esc(t("n.days").replace("{n}", r.q.days)) + " × " + sen(o.perDay) + "</span><b>" + sen(r.q.total) + '</b></li></ul><div class="rsplit"><div><small>' + esc(t("b.dep")) + "</small><b>" + sen(r.q.deposit) + "</b></div><div><small>" + esc(t("r.bal")) + "</small><b>" + sen(r.q.balance) + "</b></div></div>" + '<p class="pol ok">' + esc(t("r.cash")) + "</p>";
     nsub.textContent = t("b.pay").replace("{p}", sen(r.q.deposit));
   } else {
     h = "<ul><li><span>" + esc(vName()) + "</span><b>" + sen(o.perDay) + " " + esc(t("n.perDay")) + "</b></li></ul>" + (nfrom.value && nto.value ? '<p class="warn">' + esc(t(RERR[r.err] || "r.err.date")) + "</p>" : '<p class="note">' + esc(t("r.pickDates")) + "</p>");
@@ -1985,8 +1983,8 @@ nform.addEventListener("submit", function (e) {
   bad = mark(nemail, !EMAIL_RE.test(nemail.value.trim())) || bad;
   if (bad) { nerr.textContent = t("r.err.fields"); return; }
   var r = rQuote(); if (r.err) { nerr.textContent = t(RERR[r.err] || "r.err.date"); return; }
-  if (!nacc.checked) { nerr.textContent = t("r.err.accept"); return; }
   if (!API) { payLinkGo(); return; }
+  if (!nacc.checked) { nerr.textContent = t("r.err.accept"); return; }
   if (!API) { payOff(nerr, rText()); return; }
   var body = rInput(); body.hotel = nwhere.value === "hotel" ? nhotel.value.trim() : ""; body.message = nmsg.value.trim();
   body.name = nname.value.trim(); body.email = nemail.value.trim(); body.phone = nphone.value.trim();
