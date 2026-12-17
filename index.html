@@ -1743,7 +1743,7 @@ wform.addEventListener("submit", function (e) {
   ["#tr-name", "#tr-email", "#tr-phone"].forEach(function (id) { var el = $(id), b2 = !el.value.trim() || (el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(el.value.trim())) || (el.type === "tel" && el.value.replace(/\D/g, "").length < 7); el.closest(".fld").classList.toggle("bad", b2); });
   if (bad) { ferr.textContent = t("b.err.contact"); return; }
   var r = tryQuote(); if (r.err) { ferr.textContent = t(ERR[r.err] || "b.err.date"); showStep(2); return; }
-  if (!API) { openWA(tourWA(r.q) + "\nName: " + name + "\nPhone: " + phone + "\nEmail: " + email + ($("#tr-hotel").value.trim() ? "\nHotel: " + $("#tr-hotel").value.trim() : "")); return; }
+  if (!API) { openWA(t("tr.wa.msg").replace("{t}", r.q.tour + " – " + r.q.label).replace("{a}", r.q.adults).replace("{c}", r.q.children).replace(/[^.!?。]*…[\s\S]*$/, "").trim() + "\nDate: " + r.q.date + " " + r.q.time + "\nName: " + name + "\nPhone: " + phone + "\nEmail: " + email + ($("#tr-hotel").value.trim() ? "\nHotel: " + $("#tr-hotel").value.trim() : "")); return; }
   if (!$("#tr-accept").checked) { showStep(3); ferr.textContent = t("b.err.accept"); return; }
   var body = input(); body.name = name; body.email = email; body.phone = phone; body.hotel = $("#tr-hotel").value.trim();
   body.acceptPolicy = true; body.policyVersion = P.POLICY_VERSION; body.idempotencyKey = idem || (idem = newIdem()); body.lang = lang;
