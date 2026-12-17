@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
 
   const f = new URLSearchParams();
   f.append("mode", "payment");
-  f.append("payment_method_types[0]", "card"); // only cards can be held and released
+  f.append("allowed_payment_method_types[0]", "card"); // only cards can be held and released
   f.append("line_items[0][quantity]", "1");
   f.append("line_items[0][price_data][currency]", CURRENCY);
   f.append("line_items[0][price_data][unit_amount]", String(AMOUNT_SEN));
