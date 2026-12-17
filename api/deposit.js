@@ -2,7 +2,7 @@
 // Creates a Stripe Checkout Session that HOLDS RM 100 on the customer's card (capture_method=manual).
 // Nothing is charged until the shop clicks "Capture" in the Stripe Dashboard; "Cancel" releases the hold.
 // A card hold lasts up to 7 days (Visa/Mastercard online). After that Stripe releases it on its own.
-// The secret key lives only in Vercel: Settings > Environment Variables > STRIPE_SECRET_KEY (sk_live_... or sk_test_...).
+// The secret key lives only in Vercel: Settings > Environment Variables > STRIPE_SECRET_KEY (sk_live_/sk_test_ or a restricted rk_live_/rk_test_ key with Checkout Sessions: write).
 // Never put the key in this repository.
 
 const AMOUNT_SEN = 10000; // RM 100.00, fixed on the server: the browser cannot change it
@@ -19,7 +19,7 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "method_not_allowed" });
   }
   const key = process.env.STRIPE_SECRET_KEY;
-  if (!key || !/^sk_(live|test)_/.test(key)) {
+  if (!key || !/^(sk|rk)_(live|test)_/.test(key)) {
     // no key yet: the website falls back to the Stripe Payment Link
     return res.status(503).json({ error: "no_key" });
   }
@@ -71,7 +71,7 @@ module.exports = async function handler(req, res) {
       console.error("stripe error", r.status, j && j.error && j.error.message);
       return res.status(502).json({ error: "stripe_error" });
     }
-    return res.status(200).json({ url: j.url, ref: ref, test: /^sk_test_/.test(key) });
+    return res.status(200).json({ url: j.url, ref: ref, test: /^(sk|rk)_test_/.test(key) });
   } catch (e) {
     console.error("stripe fetch failed", e && e.message);
     return res.status(502).json({ error: "stripe_unreachable" });
