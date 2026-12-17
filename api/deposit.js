@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
   const ref = /^LN-[A-Z0-9]{4,10}$/.test(b.ref || "") ? b.ref : "LN-" + Date.now().toString(36).slice(-6).toUpperCase();
   const email = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(b.email || "") ? b.email : "";
   const host = clean(req.headers["x-forwarded-host"] || req.headers.host, 100);
-  const site = /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? "https://" + host : "https://langkawinice.vercel.app";
+  const site = /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? "https://" + host : "https://www.langkawinicescooter.com";
 
   const f = new URLSearchParams();
   f.append("mode", "payment");

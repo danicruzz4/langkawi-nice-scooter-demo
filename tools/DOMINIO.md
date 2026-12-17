@@ -1,6 +1,6 @@
 # Pasar la web a un dominio propio
 
-Ahora la web está en Vercel: https://langkawinice.vercel.app/ (repo conectado, rama main, sin build). Con dominio propio, añádelo en Vercel › Project › Settings › Domains y sigue los DNS que indique Vercel (en vez de los de GitHub de abajo).
+HECHO (17-dic-2026): dominio propio https://www.langkawinicescooter.com/ en Vercel (el apex redirige a www). DNS en Namecheap: A @ 216.198.79.1 y CNAME www b3c69c29ad7dc9d2.vercel-dns-017.com. Sigue funcionando https://langkawinice.vercel.app/. Lo de abajo es la guía antigua de GitHub Pages.
 
 1. Compra el dominio (por ejemplo `langkawinice.com`).
 2. En el proveedor del dominio, crea estos registros DNS:
